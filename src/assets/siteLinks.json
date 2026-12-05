@@ -1,0 +1,22 @@
+[
+  {
+    "icon": "Blog",
+    "name": "博客",
+    "link": "https://blog.wmd001.top/"
+  },
+  {
+    "icon": "LaptopCode",
+    "name": "AI对话收藏",
+    "link": "https://ai-chat-favorites.wmd001.top"
+  },
+  {
+    "icon": "Comment",
+    "name": "说说",
+    "link": "https://issay.wmd001.top/"
+  },
+  {
+    "icon": "Github",
+    "name": "代码年报",
+    "link": "https://code-of-year.wmd001.top/"
+  }
+]

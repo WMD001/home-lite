@@ -1,0 +1,85 @@
+@font-face {
+  font-family: "Pacifico-Regular";
+  font-display: swap;
+  src: url("/font/Pacifico-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "UnidreamLED";
+  font-display: swap;
+  src: url("/font/UnidreamLED.ttf") format("truetype");
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply h-full w-full overflow-hidden bg-[#333] font-sans text-white;
+  }
+
+  a,
+  p {
+    @apply m-0 select-none p-0 no-underline text-white;
+  }
+
+  a:hover {
+    @apply text-[#399fff] underline;
+  }
+
+  /* 必须建立层叠上下文：壁纸用的是 z-index:-1，若 #app 不是定位元素，
+     负 z-index 会落到根层叠上下文、被 body 的块级背景盖住，导致壁纸不可见 */
+  #app {
+    @apply fixed inset-0 z-0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background-color: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: #eee;
+  }
+}
+
+@layer components {
+  /* 对应原站的 .cards 玻璃拟态 */
+  .card {
+    @apply rounded-[6px] bg-black/25 backdrop-blur-[10px] transition-[backdrop-filter,transform] duration-300;
+
+    &:hover {
+      @apply scale-[1.01];
+    }
+
+    &:active {
+      @apply scale-[0.98];
+    }
+  }
+}
+
+/* Vue <Transition name="fade"> 使用的类，写在 layer 外避免被 purge */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease-in-out;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* 一言换行：比通用 fade 更短，避免 0.3s 淡出 + 0.3s 淡入带来的迟滞感 */
+.swap-enter-active,
+.swap-leave-active {
+  transition: opacity 0.15s ease-in-out;
+}
+
+.swap-enter-from,
+.swap-leave-to {
+  opacity: 0;
+}
